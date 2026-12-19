@@ -80,7 +80,32 @@ conda activate hair_omics
 
 Before running, replace the `/path/to/...` placeholders at the top of each shell script with local paths to the STAR index, GTF, Trimmomatic JAR and Cell Ranger reference (see the header block of each script).
 
-## 3. Instructions for use
+## 3. Demo
+
+**Demo dataset:** `HairGraying _multiomics/05GSTP1_validation/data/mouseGstp1_RPM.csv` — a real subset of the mouse bulk RNA-seq validation data (9 samples: 3 Ctrl, 3 Gstp1-knockdown, 3 Gstp1-overexpression; columns `Sample, Group, Gstp1_reads, Total_mapped_reads, RPM`). The demo uses only base R and does not require the raw FASTQ files.
+
+**Instructions to run on data:**
+
+```bash
+cd hair_multiomics
+Rscript demo/run_demo.R
+```
+
+**Expected output:**
+
+```
+GSTP1 RPM summary (mouse bulk RNA-seq validation data)
+ Group n mean_RPM sd_RPM
+  Ctrl 3    0.437  0.125
+    KD 3    0.237  0.097
+    OE 3  354.689 76.894
+
+Fold change vs Ctrl: KD = 0.54, OE = 811.0
+```
+
+**Expected run time:** < 5 seconds on a normal desktop computer.
+
+## 4. Instructions for use
 
 1. Download raw FASTQ files from the Genome Sequence Archive (accessions below) and place them under each module's `data/rawdata/`.
 2. Edit reference paths at the top of the `.sh` scripts (STAR index, GTF, Trimmomatic JAR, Cell Ranger reference).
